@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陕西2026中考英语新题型练习</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:#f0f4f8;color:#333;line-height:1.7}
+.app-header{background:linear-gradient(135deg,#1a56db,#1e3a8a);color:#fff;padding:14px 24px;position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(0,0,0,.25);display:flex;justify-content:space-between;align-items:center}
+.app-header h1{font-size:1.25rem;font-weight:700;letter-spacing:.5px}
+.header-right{display:flex;gap:10px;align-items:center}
+.score-pill{background:rgba(255,255,255,.2);padding:4px 14px;border-radius:20px;font-size:.9rem;font-weight:600}
+.btn{padding:7px 18px;border-radius:8px;border:none;cursor:pointer;font-size:.85rem;font-weight:600;transition:.2s}
+.btn-white{background:#fff;color:#1a56db}.btn-white:hover{background:#e8f0fe}
+.btn-outline{background:transparent;border:1.5px solid rgba(255,255,255,.7);color:#fff}.btn-outline:hover{background:rgba(255,255,255,.15)}
+.layout{display:flex;min-height:calc(100vh - 54px)}
+.sidebar{width:190px;background:#fff;border-right:1px solid #e2e8f0;position:sticky;top:54px;height:calc(100vh - 54px);overflow-y:auto;flex-shrink:0;padding:12px 0}
+.sb-label{padding:6px 16px;font-size:.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+.sb-link{display:flex;align-items:center;padding:7px 14px;font-size:.82rem;color:#555;text-decoration:none;border-left:3px solid transparent;transition:.15s;cursor:pointer}
+.sb-link:hover{background:#f8fafc;color:#1a56db}
+.sb-link.done{border-left-color:#22c55e;color:#15803d}
+.sb-link .tag{margin-left:auto;font-size:.7rem;padding:1px 6px;border-radius:8px;background:#e2e8f0;color:#64748b}
+.sb-link.done .tag{background:#dcfce7;color:#15803d}
+.content{flex:1;padding:24px;max-width:880px}
+.top-bar{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.top-bar .btn{padding:8px 20px;font-size:.9rem}
+.btn-primary{background:#1a56db;color:#fff}.btn-primary:hover{background:#1e40af}
+.btn-secondary{background:#fff;color:#475569;border:1.5px solid #e2e8f0}.btn-secondary:hover{background:#f8fafc}
+.btn-success{background:#22c55e;color:#fff}.btn-success:hover{background:#16a34a}
+
+.group-card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.07);margin-bottom:28px;overflow:hidden}
+.group-head{padding:14px 22px;display:flex;justify-content:space-between;align-items:center}
+.group-head h2{font-size:1.05rem;font-weight:700;color:#fff}
+.group-score{font-size:.82rem;background:rgba(255,255,255,.25);padding:3px 10px;border-radius:12px;color:#fff;font-weight:600}
+.questions{padding:18px 22px 8px}
+.q-item{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid #f1f5f9}
+.q-item:last-child{border-bottom:none;margin-bottom:4px}
+.q-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:0;line-height:2.4}
+.q-num{font-weight:700;color:#1a56db;min-width:22px;flex-shrink:0}
+.q-text-wrap{flex:1;display:inline;line-height:2.4}
+.blank-input{display:inline-block;border:none;border-bottom:2px solid #94a3b8;background:transparent;font-size:.95rem;padding:1px 6px;min-width:110px;text-align:center;outline:none;transition:.2s;vertical-align:middle;font-family:inherit}
+.blank-input:focus{border-bottom-color:#1a56db}
+.blank-input.ok{border-bottom-color:#22c55e;background:#f0fdf4;border-radius:4px;color:#15803d}
+.blank-input.err{border-bottom-color:#ef4444;background:#fef2f2;border-radius:4px;color:#dc2626}
+.q-hint{font-size:.8rem;color:#94a3b8;font-style:italic;margin-top:3px;padding-left:22px}
+.q-explain{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.85rem;padding-left:22px}
+.q-explain.ok{background:#f0fdf4;color:#166534;display:block}
+.q-explain.err{background:#fef9f0;color:#92400e;display:block}
+.q-explain .correct-ans{font-weight:700;color:#1a56db;margin-right:6px}
+
+.group-actions{padding:14px 22px;border-top:1px solid #f1f5f9;display:flex;gap:10px;align-items:center}
+.group-actions .btn{font-size:.85rem;padding:7px 16px}
+
+@media(max-width:700px){.sidebar{display:none}.content{padding:14px}.group-head h2{font-size:.95rem}}
+</style>
+</head>
+<body>
+<header class="app-header">
+  <h1>🇨🇳 陕西2026中考英语新题型练习</h1>
+  <div class="header-right">
+    <button class="btn btn-outline" onclick="checkAll()">全部批改</button>
+    <button class="btn btn-outline" onclick="resetAll()">重置</button>
+    <span class="score-pill" id="totalScore">0 / 80</span>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main class="content">
+    <div class="top-bar">
+      <button class="btn btn-primary" onclick="checkAll()">📝 全部批改</button>
+      <button class="btn btn-secondary" onclick="resetAll()">🔄 重置全部</button>
+      <button class="btn btn-secondary" onclick="revealAll()">💡 显示答案</button>
+    </div>
+    <div id="container"></div>
+  </main>
+</div>
+
+<script>
+const GROUPS = [
+  {
+    id:1, title:"第一组：中国空间站", color:"linear-gradient(135deg,#1e3a8a,#1a56db)",
+    questions:[
+      {parts:["China's space station, Tiangong, was finally completed after years of hard work by "," scientists."],hint:'(One word, including the word "thousand")',answer:"thousands of",alt:["finally"],exp:"thousands of = 数以千计的。固定搭配：by thousands of scientists（由成千上万的科学家）。"},
+      {parts:["Astronauts on board "," important scientific experiments to help improve life on Earth."],hint:'(Two words, including the word "carry")',answer:"carried out",exp:"carry out = 执行、开展（固定短语），过去式 carried out。例：carry out experiments（开展实验）。"},
+      {parts:["The rocket "," off at exactly the right moment, carrying the astronauts into the skies above."],hint:"(One word)",answer:"took",exp:"take off = 起飞（固定短语），过去式 took。例：the rocket took off（火箭升空）。"},
+      {parts:["The success of Tiangong has made every Chinese person "," their country."],hint:'(Two words, including the word "proud")',answer:"proud of",exp:"be proud of = 为……感到自豪（固定搭配）。proud of their country = 为祖国感到骄傲。"},
+      {parts:["China's space program shows the world that the Chinese people are "," achieving great things."],hint:'(Two words, including the word "capable")',answer:"capable of",exp:"be capable of + doing sth. = 有能力做某事（固定搭配）。capable of achieving great things = 有能力取得伟大成就。"}
+    ]
+  },
+  {
+    id:2, title:"第二组：中国高铁", color:"linear-gradient(135deg,#7f1d1d,#dc2626)",
+    questions:[
+      {parts:["China's high-speed rail network "," into the largest in the world over the past two decades."],hint:'(Two words, including the word "grow")',answer:"has grown",exp:"has grown into = 已经发展成为（现在完成时）。表示从过去到现在的变化过程。"},
+      {parts:["Millions of passengers board high-speed trains every day, "," between cities in record time."],hint:'(One word, including the word "travel")',answer:"traveling",alt:["travelling"],exp:"traveling = 旅行（现在分词）。在句中作伴随状语，表示乘客一边旅行一边乘车。"},
+      {parts:["A journey that once "," many hours can now be completed in just under one hour."],hint:"(One word)",answer:"took",exp:"take + 时间 = 花（多少时间），过去式 took。例：it took many hours（曾经要花好几个小时）。"},
+      {parts:["The high-speed rail has brought great "," to people's daily lives, making travel faster and easier."],hint:'(One word, including the word "convenient")',answer:"convenience",exp:"convenience = 便利（名词形式）。形容词 convenient → 名词 convenience。bring convenience to = 给……带来便利。"},
+      {parts:["Today, China's high-speed rail is "," one of the greatest engineering achievements in human history."],hint:'(Two words, including the word "regard")',answer:"regarded as",exp:"be regarded as = 被视为（固定搭配，被动语态）。regarded as one of = 被视为……之一。"}
+    ]
+  },
+  {
+    id:3, title:"第三组：垃圾分类", color:"linear-gradient(135deg,#14532d,#16a34a)",
+    questions:[
+      {parts:["In recent years, waste sorting "," a daily habit for millions of Chinese families."],hint:'(Two words, including the word "become")',answer:"has become",exp:"has become = 已经成为（现在完成时）。表示从过去某时开始一直持续到现在的状态。"},
+      {parts:["People are asked to sort their rubbish into different categories, "," recyclable and non-recyclable waste."],hint:'(Two words, including the word "as")',answer:"such as",exp:"such as = 例如（固定短语）。用于举例说明，后接名词/短语。例：such as paper and plastic。"},
+      {parts:["Recycling one ton of paper can save seventeen trees from being ","."],hint:'(Two words, including the word "down")',answer:"cut down",exp:"cut down = 砍伐（固定短语）。be cut down 为被动语态，trees from being cut down = 树木免遭砍伐。"},
+      {parts:["Children are taught from an early age that "," for the environment is everyone's responsibility."],hint:'(Two words, including the word "care")',answer:"caring for",exp:"caring for = 关爱、照顾（动名词短语）。caring for the environment = 关爱环境，作句子主语。"},
+      {parts:["If everyone "," protecting the environment, the Earth will become a cleaner and greener place."],hint:'(Two words, including the word "join")',answer:"joins in",exp:"join in = 参与（固定短语）。everyone 为单数，故用三单 joins in。joins in protecting = 参与保护。"}
+    ]
+  },
+  {
+    id:4, title:"第四组：志愿服务", color:"linear-gradient(135deg,#7c2d12,#ea580c)",
+    questions:[
+      {parts:["Every weekend, thousands of young volunteers give up their free time to help those ","."],hint:'(Two words, including the word "need")',answer:"in need",exp:"in need = 有需要的（固定短语）。those in need = 需要帮助的人们，是名词短语作宾语。"},
+      {parts:["Volunteers can be "," cleaning parks, visiting elderly people, or helping at community events."],hint:'(One word, including the word "find")',answer:"found",exp:"be found doing = 被发现正在做（被动语态）。volunteers can be found cleaning = 志愿者可以被看到在清扫公园。"},
+      {parts:["Many volunteers say that the experience "," them how rewarding it is to serve others."],hint:'(Two words, including the word "teach")',answer:"has taught",exp:"has taught sb. sth. = 已经教给某人某事（现在完成时）。表示这段经历持续给他们的影响。"},
+      {parts:["The spirit of volunteering has spread across the country, with more and more people "," in each year."],hint:'(One word, including the word "join")',answer:"joining",exp:"joining in = 加入（现在分词）。with more people joining in 为 with 的复合结构，表示伴随状语。"},
+      {parts:["As the saying goes, it is more blessed to give than to ",", and volunteers live by these words every day."],hint:"(One word)",answer:"receive",exp:"give vs. receive = 给予 vs. 接受。这里呼应 give，形成对比：it is more blessed to give than to receive（施比受更有福）。"}
+    ]
+  },
+  {
+    id:5, title:"第五组：乡村振兴", color:"linear-gradient(135deg,#134e4a,#0d9488)",
+    questions:[
+      {parts:[" the rural revitalization program, many villages that were once trapped in poverty now enjoy a comfortable life."],hint:'(Two words, including the word "thank")',answer:"thanks to",alt:["Thanks to"],exp:"Thanks to = 由于、多亏了（固定短语）。注意大写 Thanks，用于句首表示原因。"},
+      {parts:["New roads, schools and hospitals "," in villages across the country."],hint:'(Three words, including the word "build")',answer:"have been built",exp:"have been built = 已经被建造（现在完成时被动语态）。roads, schools and hospitals 是被建造的对象。"},
+      {parts:["Many young people who once left their villages are now "," to start businesses in their hometowns."],hint:'(Two words, including the word "back")',answer:"coming back",exp:"come back = 回来（固定短语），现在分词 coming back。are now coming back = 正在回乡（现在进行时）。"},
+      {parts:["With the help of e-commerce, farmers can now "," their products to customers all over the country with ease."],hint:"(One word)",answer:"sell",exp:"sell their products = 销售产品。can sell = 能够销售。通过电商，农民可以轻松将产品卖给全国各地的客户。"},
+      {parts:["The success of rural revitalization "," the world that lifting people out of poverty is possible."],hint:'(Two words, including the word "show")',answer:"has shown",exp:"has shown = 已经向……证明了（现在完成时）。show the world that... = 向世界证明……。"}
+    ]
+  },
+  {
+    id:6, title:"第六组：端午节", color:"linear-gradient(135deg,#4c1d95,#7c3aed)",
+    questions:[
+      {parts:["The Dragon Boat Festival, "," on the fifth day of the fifth lunar month, is one of China's most beloved traditional holidays."],hint:'(One word, including the word "hold")',answer:"held",exp:"held = 举办（过去分词）。be held 的被动式，这里作后置定语修饰 festival。The festival held on... = 在……举办的节日。"},
+      {parts:["Eating zongzi "," one of the most beloved customs of the Dragon Boat Festival over thousands of years."],hint:'(Two words, including the word "become")',answer:"has become",exp:"has become = 已经成为（现在完成时）。表示数千年来持续至今的传统习俗。"},
+      {parts:["Crowds gather along the riverbanks to "," the exciting dragon boat races, cheering loudly for their favorite teams."],hint:"(One word)",answer:"watch",exp:"gather to watch = 聚集观看（不定式表目的）。watch the races = 观看龙舟赛。"},
+      {parts:["The festival is also a time to honor Qu Yuan, the patriotic poet "," gave his life for his beloved country."],hint:"(One word)",answer:"who",exp:"who = 关系代词（定语从句）。先行词是 poet（人），故用 who 引导定语从句。"},
+      {parts:["The Dragon Boat Festival is a reminder that China's traditions are well worth "," to the next generation."],hint:'(Two words, including the word "pass")',answer:"passing down",exp:"be worth doing = 值得被做（固定搭配）。passing down = 传承（动名词）。pass down to the next generation = 传给下一代。"}
+    ]
+  },
+  {
+    id:7, title:"第七组：读书的重要性", color:"linear-gradient(135deg,#78350f,#d97706)",
+    questions:[
+      {parts:["Books "," us to explore the world without leaving our seats, making them one of humanity's greatest inventions."],hint:'(One word, including the word "allow")',answer:"allow",exp:"allow sb. to do sth. = 允许/让某人做某事。books allow us to explore = 书籍让我们去探索。"},
+      {parts:["Reading widely helps us "," a broader view of the world and a deeper understanding of people."],hint:'(Two words, including the word "build")',answer:"build up",exp:"build up = 逐步建立/培养（固定短语）。build up a broader view = 建立更广阔的世界观。help sb. do sth. 后接原形。"},
+      {parts:["A good book, once ",", is never truly finished — its ideas stay with you for a lifetime."],hint:"(One word)",answer:"read",exp:"once read = 一旦被读完（过去分词短语，省略 it is）。its ideas stay with you = 它的思想伴随你一生。"},
+      {parts:["As the old saying goes, a book is like a garden you can carry in your pocket, always "," offer fresh ideas."],hint:'(Two words, including the word "ready")',answer:"ready to",exp:"always ready to do sth. = 随时准备做某事（固定搭配）。ready to offer fresh ideas = 随时提供新鲜想法。"},
+      {parts:["Young people who love reading are better "," the challenges and opportunities that lie ahead."],hint:'(Two words, including the word "prepare")',answer:"prepared for",exp:"be prepared for = 为……做好准备（固定搭配）。better prepared for = 更好地准备好面对挑战与机遇。"}
+    ]
+  },
+  {
+    id:8, title:"第八组：人工智能进校园", color:"linear-gradient(135deg,#1e1b4b,#4338ca)",
+    questions:[
+      {parts:["Smart AI systems can now identify each student's "," and suggest a personalized learning plan."],hint:'(One word, including the word "weak")',answer:"weaknesses",alt:["weakness"],exp:"weakness = 弱点（名词）。weak（形容词）→ weakness（名词）→ weaknesses（复数）。identify weaknesses = 识别薄弱环节。"},
+      {parts:[" AI tools, teachers are freed from routine tasks like grading, giving them more time to inspire students."],hint:'(No more than four words, including the word "help")',answer:"with the help of",exp:"with the help of = 在……的帮助下（固定短语）。With the help of AI tools = 借助AI工具。注意大写。"},
+      {parts:["AI learns from data and gets smarter the more it is ","."],hint:"(One word)",answer:"used",exp:"the more it is used = 被使用得越多（被动语态）。the more...the smarter = 越……越聪明（比较级结构）。"},
+      {parts:["Thanks to AI, students no longer have to "," with the whole class — they can learn at their own speed."],hint:'(Two words, including the word "keep")',answer:"keep up",exp:"keep up with = 跟上（固定短语）。keep up with the whole class = 跟上全班的学习进度。"},
+      {parts:["AI in the classroom has "," a new era of personalized learning for students across China."],hint:'(Two words, including the word "bring")',answer:"brought in",exp:"bring in = 带来（固定短语），现在完成时 has brought in。bring in a new era = 开创新时代。"}
+    ]
+  },
+  {
+    id:9, title:"第九组：青年担当", color:"linear-gradient(135deg,#881337,#e11d48)",
+    questions:[
+      {parts:["As the future of China, young people have an important role to "," in building a better nation."],hint:"(One word)",answer:"play",exp:"play a role in = 在……中扮演角色（固定搭配）。have a role to play = 有要扮演的角色（不定式作定语）。"},
+      {parts:["Every generation "," its own challenges, and today's youth are no different."],hint:'(One word, including the word "face")',answer:"faces",exp:"every generation faces = 每一代人都面临（三单形式）。every + 单数名词 + 单数谓语。faces its own challenges = 面临自己的挑战。"},
+      {parts:["Rather than waiting for change, young people today are standing up and "," in their communities."],hint:'(Two words, including the word "action")',answer:"taking action",exp:"take action = 采取行动（固定短语），现在分词 taking action。stand up and take action = 站出来并采取行动。"},
+      {parts:["A strong sense of responsibility, "," knowledge and skills, will take young people far in life."],hint:'(Two words, including the word "combine")',answer:"combined with",exp:"combined with = 结合（固定搭配，过去分词短语）。combined with knowledge and skills = 结合知识与技能。"},
+      {parts:["The Chinese Dream will "," when every young person works hard and does their part."],hint:'(Two words, including the word "come")',answer:"come true",exp:"come true = 实现（固定短语）。the dream will come true = 梦想将会实现。注意：不用 become true。"}
+    ]
+  },
+  {
+    id:10, title:"第十组：中秋节", color:"linear-gradient(135deg,#713f12,#ca8a04)",
+    questions:[
+      {parts:["The Mid-Autumn Festival "," on the 15th day of the 8th lunar month, when the moon is at its fullest."],hint:'(Two words, including the word "celebrate")',answer:"is celebrated",exp:"be celebrated = 被庆祝（被动语态）。节日通常用被动表示'被举办/庆祝'。is celebrated on = 在……庆祝。"},
+      {parts:["On this special night, families get together "," the full moon and share mooncakes with one another."],hint:'(Two words, including the word "admire")',answer:"to admire",exp:"get together to do sth. = 聚在一起做某事（不定式表目的）。to admire the full moon = 为了赏月。"},
+      {parts:["Mooncakes, "," sweet or savory fillings, are shared among family members as a symbol of unity."],hint:'(Two words, including the word "fill")',answer:"filled with",exp:"filled with = 充满（过去分词短语，作后置定语）。filled with sweet or savory fillings = 装满甜或咸馅料的。"},
+      {parts:["The legend of Chang'e, the Moon Goddess, has been "," from generation to generation for thousands of years."],hint:'(Two words, including the word "pass")',answer:"passed down",exp:"be passed down = 被传承（被动语态）。pass down from generation to generation = 代代相传（固定表达）。"},
+      {parts:["The festival brings family members closer together, reminding everyone "," love and togetherness."],hint:'(Three words, including the word "importance")',answer:"the importance of",exp:"the importance of = ……的重要性（固定短语）。remind sb. of sth. = 提醒某人某事。the importance of love = 爱的重要性。"}
+    ]
+  },
+  {
+    id:11, title:"第十一组：中医", color:"linear-gradient(135deg,#365314,#65a30d)",
+    questions:[
+      {parts:["Traditional Chinese Medicine, developed "," years ago, remains one of China's greatest gifts to the world."],hint:'(Two words, including the word "thousand")',answer:"thousands of",exp:"thousands of years ago = 数千年前（固定搭配）。thousands of + 可数名词复数，表示数量极多。"},
+      {parts:["Treatments "," acupuncture and herbal medicine have helped millions of people around the world."],hint:'(Two words, including the word "such")',answer:"such as",exp:"such as = 例如（固定短语）。用于举例说明，后接名词。such as acupuncture and herbal medicine = 例如针灸和草药。"},
+      {parts:["TCM doctors pay close attention to the whole body "," treating only the symptoms of a disease."],hint:'(Two words, including the word "rather")',answer:"rather than",exp:"rather than = 而不是（固定搭配）。A rather than B = 是A而不是B。rather than treating only symptoms = 而不是只治疗症状。"},
+      {parts:["In recent years, TCM "," worldwide attention as more and more people seek natural ways to stay healthy."],hint:'(Two words, including the word "attract")',answer:"has attracted",exp:"has attracted = 已经吸引了（现在完成时）。attract attention = 吸引注意力（固定搭配）。worldwide attention = 全球关注。"},
+      {parts:["Today, TCM is practiced not only in China but also in over 180 countries, proving that ancient wisdom never ","."],hint:"(One word)",answer:"dies",exp:"die = 消逝、消亡（动词）。wisdom never dies = 智慧永不消亡（三单 dies）。not only...but also = 不仅……而且……。"}
+    ]
+  },
+  {
+    id:12, title:"第十二组：大熊猫", color:"linear-gradient(135deg,#1c1917,#57534e)",
+    questions:[
+      {parts:["Giant pandas, "," only in China, are one of the world's most beloved and endangered animals."],hint:'(One word, including the word "find")',answer:"found",exp:"found = 被发现（过去分词作后置定语，被动意义）。found only in China = 只在中国才能找到的。"},
+      {parts:[" their black-and-white appearance and gentle nature, giant pandas have become a symbol of peace."],hint:'(Two words, including the word "know")',answer:"known for",alt:["Known for"],exp:"Known for = 因……而著名（固定搭配，分词短语）。be known for = be famous for。注意句首大写。"},
+      {parts:["Wherever pandas arrive, they immediately win over the hearts of local people "," their playful and gentle nature."],hint:"(One word)",answer:"with",exp:"with = 凭借、通过（介词）。win over hearts with their nature = 凭借其天性赢得当地人的心。"},
+      {parts:["Baby pandas are incredibly small at birth, "," about 100 grams — roughly the size of a stick of butter."],hint:"(One word)",answer:"weighing",exp:"weighing = 重达（现在分词）。作伴随状语，表示出生时约重100克。weigh = 重……（动词）。"},
+      {parts:["The recovery of wild pandas shows that, given enough effort, humans and nature can truly live ","."],hint:'(Two words, including the word "harmony")',answer:"in harmony",exp:"in harmony = 和谐地（固定搭配）。live in harmony = 和谐共处。give enough effort = 付出足够努力。"}
+    ]
+  },
+  {
+    id:13, title:"第十三组：健康上网", color:"linear-gradient(135deg,#083344,#0891b2)",
+    questions:[
+      {parts:["The internet "," our lives in countless ways, from how we learn to how we connect with others."],hint:'(Two words, including the word "change")',answer:"has changed",exp:"has changed = 已经改变了（现在完成时）。in countless ways = 以无数种方式。表示互联网从过去到现在对生活的持续影响。"},
+      {parts:["While the internet offers many benefits, spending "," time online can harm both physical and mental health."],hint:'(Two words, including the word "much")',answer:"too much",exp:"too much + 不可数名词 = 太多……。too much time online = 在网上花太多时间。too much 强调过度。"},
+      {parts:["Young people are "," limit their screen time and take regular breaks from their devices."],hint:'(Two words, including the word "encourage")',answer:"encouraged to",exp:"be encouraged to do sth. = 被鼓励做某事（被动语态）。encouraged to limit = 被鼓励限制……。"},
+      {parts:[" scrolling mindlessly, young people can use the internet wisely to explore interests and develop new skills."],hint:'(Two words, including the word "instead")',answer:"instead of",alt:["Instead of"],exp:"Instead of = 代替、而不是（固定短语）。Instead of scrolling mindlessly = 不要盲目刷屏，而是……。注意大写。"},
+      {parts:["The key to healthy internet use "," knowing when to log off and choosing quality over quantity."],hint:'(Two words, including the word "lie")',answer:"lies in",exp:"lie in = 在于（固定搭配），三单 lies in。the key lies in = 关键在于。knowing when to log off = 知道何时下线。"}
+    ]
+  },
+  {
+    id:14, title:"第十四组：中国饮食文化", color:"linear-gradient(135deg,#7f1d1d,#b45309)",
+    questions:[
+      {parts:["From north to south and east to west, Chinese food "," in style, flavor, and ingredients, reflecting the country's vast geography."],hint:'(One word, including the word "vary")',answer:"varies",exp:"vary in = 在……方面各不相同（固定搭配），三单 varies。varies in style, flavor and ingredients = 在风格、口味和食材上各有不同。"},
+      {parts:["Each region of China has its own distinctive dishes, "," by local ingredients, climate, and history."],hint:'(One word, including the word "shape")',answer:"shaped",exp:"shaped by = 被……所塑造（过去分词短语，作后置定语）。shaped by local ingredients, climate and history = 由当地食材、气候和历史所塑造。"},
+      {parts:["Sharing a meal is seen as one of the best ways to "," relationships in Chinese culture."],hint:'(Two words, including the word "build")',answer:"build up",exp:"build up = 建立、增进（固定短语）。build up relationships = 增进关系。the best ways to do = 做某事最好的方式（不定式）。"},
+      {parts:["Chinese New Year feasts "," symbolic dishes, from fish representing good fortune to dumplings shaped like ancient gold ingots."],hint:'(Two words, including the word "consist")',answer:"consist of",exp:"consist of = 由……组成（固定搭配，不用被动）。consist of symbolic dishes = 由象征性菜肴组成。"},
+      {parts:["Whether eaten at a fine restaurant or a humble street stall, good Chinese food always "," home."],hint:'(Two words, including the word "feel")',answer:"feels like",exp:"feel like = 感觉像（固定搭配），三单 feels like。good food always feels like home = 好食物总有家的感觉。"}
+    ]
+  },
+  {
+    id:15, title:"第十五组：友谊", color:"linear-gradient(135deg,#701a75,#c026d3)",
+    questions:[
+      {parts:["True friendship is not built overnight — it grows slowly through "," experiences, trust, and mutual respect."],hint:'(One word, including the word "share")',answer:"shared",exp:"shared experiences = 共同经历（过去分词作定语）。shared = 分享的、共同的。through shared experiences = 通过共同的经历。"},
+      {parts:["A true friend is someone who "," your side not only in good times but also in times of difficulty."],hint:'(Two words, including the word "stand")',answer:"stands by",exp:"stand by sb. = 支持、陪伴某人（固定短语），三单 stands by。stands by your side = 站在你身边。not only...but also = 不仅……而且……。"},
+      {parts:["When disagreements between friends arise, the best approach is "," things through with an open mind and a kind heart."],hint:'(Two words, including the word "talk")',answer:"to talk",exp:"the best approach is to do sth. = 最好的方式是做某事（不定式作表语）。talk things through = 把事情讲清楚、沟通解决。"},
+      {parts:["Friends who "," each other's dreams, no matter how big or small, are truly priceless."],hint:'(Two words, including the word "believe")',answer:"believe in",exp:"believe in = 相信、信任（固定搭配）。believe in each other's dreams = 相信彼此的梦想。no matter how = 无论多么……。"},
+      {parts:["Friendship, like a plant, needs time and attention to "," — rush it, and it may never take root."],hint:"(One word)",answer:"grow",exp:"need time to grow = 需要时间成长（不定式表目的）。take root = 生根（比喻扎根、建立稳固）。友谊如植物，需要时间和关注。"}
+    ]
+  },
+  {
+    id:16, title:"第十六组：保护野生动物", color:"linear-gradient(135deg,#052e16,#16a34a)",
+    questions:[
+      {parts:["Every year, dozens of animal species are "," by habitat destruction, illegal hunting, and climate change."],hint:'(One word, including the word "threaten")',answer:"threatened",exp:"be threatened by = 被……威胁（被动语态）。threatened by habitat destruction = 被栖息地破坏所威胁。threaten → threatened（过去分词）。"},
+      {parts:["Many animals have lost their natural habitats "," the rapid expansion of cities and farmland."],hint:'(Two words, including the word "due")',answer:"due to",exp:"due to = 由于、因为（固定短语）。due to the rapid expansion = 由于城市和农田的快速扩张。相当于 because of。"},
+      {parts:["Governments and organizations around the world "," action to protect endangered species and preserve biodiversity."],hint:'(Three words, including the word "take")',answer:"have been taking",exp:"have been taking action = 一直在采取行动（现在完成进行时）。强调从过去到现在持续进行的动作。take action = 采取行动。"},
+      {parts:["It is not too late to make a difference — if we act now, many species can still be ","."],hint:"(One word)",answer:"saved",exp:"be saved = 被拯救（被动语态）。can still be saved = 仍然可以被拯救。make a difference = 产生影响/有所作为。"},
+      {parts:["Each one of us can "," wildlife protection by refusing to buy products made from endangered animals."],hint:'(Two words, including the word "contribute")',answer:"contribute to",exp:"contribute to = 为……做贡献（固定搭配）。contribute to wildlife protection = 为野生动物保护做贡献。by refusing to buy = 通过拒绝购买。"}
+    ]
+  }
+];
+
+// ---- helpers ----
+function norm(s){return s.toLowerCase().trim().replace(/\s+/g,' ');}
+function isCorrect(input, q){
+  const u=norm(input);
+  if(!u) return false;
+  if(u===norm(q.answer)) return true;
+  return (q.alt||[]).some(a=>u===norm(a));
+}
+
+// ---- render ----
+function renderQuestion(gid, qi, q){
+  const inputId=`g${gid}q${qi}`;
+  let html=`<div class="q-item" id="${inputId}-wrap">
+    <div class="q-row">
+      <span class="q-num">${qi+1}.</span>
+      <span class="q-text-wrap">`;
+  if(q.parts.length===1){
+    // blank at start
+    html+=`<input class="blank-input" id="${inputId}" type="text" autocomplete="off" placeholder="填入答案">${escHtml(q.parts[0])}`;
+  } else {
+    html+=`${escHtml(q.parts[0])}<input class="blank-input" id="${inputId}" type="text" autocomplete="off" placeholder="填入答案">${escHtml(q.parts[1]||'')}`;
+  }
+  html+=`</span></div>
+    <div class="q-hint">${escHtml(q.hint)}</div>
+    <div class="q-explain" id="${inputId}-exp"></div>
+  </div>`;
+  return html;
+}
+
+function escHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderGroup(g){
+  let qs='';
+  g.questions.forEach((q,i)=>{ qs+=renderQuestion(g.id,i,q); });
+  return `<div class="group-card" id="group-${g.id}">
+    <div class="group-head" style="background:${g.color}">
+      <h2>${g.title}</h2>
+      <span class="group-score" id="gscore-${g.id}">0/5</span>
+    </div>
+    <div class="questions">${qs}</div>
+    <div class="group-actions">
+      <button class="btn btn-primary" onclick="checkGroup(${g.id})">批改</button>
+      <button class="btn btn-secondary" onclick="resetGroup(${g.id})">重置</button>
+      <button class="btn btn-secondary" onclick="revealGroup(${g.id})">显示答案</button>
+    </div>
+  </div>`;
+}
+
+function renderSidebar(){
+  const sb=document.getElementById('sidebar');
+  let html='<div class="sb-label">题目分组</div>';
+  GROUPS.forEach(g=>{
+    html+=`<a class="sb-link" id="sb-${g.id}" onclick="scrollToGroup(${g.id})" href="#group-${g.id}">
+      ${g.title.replace(/第.+组：/,'')}
+      <span class="tag" id="sbtag-${g.id}">0/5</span>
+    </a>`;
+  });
+  sb.innerHTML=html;
+}
+
+function init(){
+  const c=document.getElementById('container');
+  c.innerHTML=GROUPS.map(renderGroup).join('');
+  renderSidebar();
+  // dynamic input widths
+  document.querySelectorAll('.blank-input').forEach(inp=>{
+    inp.addEventListener('input',()=>{
+      inp.style.width=Math.max(110,inp.value.length*12+20)+'px';
+    });
+  });
+}
+
+// ---- check ----
+function checkGroup(gid){
+  const g=GROUPS.find(x=>x.id===gid);
+  let score=0;
+  g.questions.forEach((q,i)=>{
+    const inputId=`g${gid}q${i}`;
+    const inp=document.getElementById(inputId);
+    const exp=document.getElementById(inputId+'-exp');
+    const val=inp.value;
+    if(isCorrect(val,q)){
+      score++;
+      inp.classList.remove('err'); inp.classList.add('ok');
+      exp.className='q-explain ok';
+      exp.innerHTML='✓ 正确！'+escHtml(q.exp);
+    } else {
+      inp.classList.remove('ok'); inp.classList.add('err');
+      exp.className='q-explain err';
+      exp.innerHTML=`✗ <span class="correct-ans">正确答案：${escHtml(q.answer)}</span>${escHtml(q.exp)}`;
+    }
+  });
+  document.getElementById(`gscore-${gid}`).textContent=`${score}/5`;
+  const sb=document.getElementById(`sbtag-${gid}`);
+  if(sb){ sb.textContent=`${score}/5`; if(score===5) document.getElementById(`sb-${gid}`).classList.add('done'); }
+  updateTotal();
+}
+
+function resetGroup(gid){
+  const g=GROUPS.find(x=>x.id===gid);
+  g.questions.forEach((q,i)=>{
+    const inputId=`g${gid}q${i}`;
+    const inp=document.getElementById(inputId);
+    const exp=document.getElementById(inputId+'-exp');
+    inp.value=''; inp.className='blank-input'; inp.style.width='';
+    exp.className='q-explain'; exp.innerHTML='';
+  });
+  document.getElementById(`gscore-${gid}`).textContent='0/5';
+  const sb=document.getElementById(`sbtag-${gid}`);
+  if(sb){ sb.textContent='0/5'; document.getElementById(`sb-${gid}`).classList.remove('done'); }
+  updateTotal();
+}
+
+function revealGroup(gid){
+  const g=GROUPS.find(x=>x.id===gid);
+  g.questions.forEach((q,i)=>{
+    const inputId=`g${gid}q${i}`;
+    const inp=document.getElementById(inputId);
+    const exp=document.getElementById(inputId+'-exp');
+    inp.value=q.answer; inp.classList.remove('ok','err'); inp.classList.add('ok');
+    inp.style.width=Math.max(110,q.answer.length*12+20)+'px';
+    exp.className='q-explain ok';
+    exp.innerHTML='💡 答案：'+escHtml(q.answer)+'。'+escHtml(q.exp);
+  });
+  document.getElementById(`gscore-${gid}`).textContent='5/5';
+}
+
+function checkAll(){ GROUPS.forEach(g=>checkGroup(g.id)); }
+function resetAll(){ GROUPS.forEach(g=>resetGroup(g.id)); }
+function revealAll(){ GROUPS.forEach(g=>revealGroup(g.id)); updateTotal(); }
+
+function updateTotal(){
+  let total=0;
+  GROUPS.forEach(g=>{
+    g.questions.forEach((q,i)=>{
+      const inp=document.getElementById(`g${g.id}q${i}`);
+      if(inp && inp.classList.contains('ok')) total++;
+    });
+  });
+  document.getElementById('totalScore').textContent=`${total} / 80`;
+}
+
+function scrollToGroup(id){
+  const el=document.getElementById('group-'+id);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+init();
+</script>
+</body>
+</html>
